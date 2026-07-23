@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Загрузчик документов</title>
+		<link rel="stylesheet" th:href="@{/resources/css/main.css}"/>
+		<link rel="shortcut icon" type="image/png" th:href="@{/resources/images/favicon.ico}"/>
+	</head>
+	<body>
+		<div id="container" class="formDiv">
+			<h1>Выберите действие с доверенностью:</h1>
+			<form method="get" action="activation/upload_file.html">
+				<input type="submit" value="Активировать" class="buttonDefault"/>
+			</form>
+			<form method="get" action="deactivation/upload_file.html">
+				<input type="submit" value="Отозвать" class="buttonDefault"/>
+			</form>
+		</div>
+		<div class="formDiv">
+			<form method="get" th:action="@{/session_management/end.do}">
+				<input type="submit" value="Завершить работу" class="buttonDefault" />
+			</form>
+		</div>
+		
+	</body>
+</html>

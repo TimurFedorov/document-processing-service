@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+    <Properties>
+		<Property name="layoutFormat">%d{dd.MM.yyyy HH:mm:ss.SSS} %highlight{%level}{FATAL=bg_red, ERROR=red, WARN=yellow, INFO=green, DEBUG=blue} [%t] %c:%msg%n%throwable{full}</Property>
+	</Properties>
+    <Appenders>
+		<Console name="Console" target="SYSTEM_OUT">
+      		<PatternLayout pattern="${layoutFormat}"/>
+    	</Console>
+	</Appenders>
+
+	<SpringProfile name="dev">
+	    <Loggers>
+	        <Root level="info">
+				<AppenderRef ref="Console"/>
+			</Root>
+    	</Loggers>
+	</SpringProfile>
+</Configuration>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Загрузка файла реестра</title>
+		<link rel="stylesheet" th:href="@{/resources/css/main.css}"/>
+		<script th:src="@{/resources/js/fileUploadScript.js}"></script>
+		<link rel="shortcut icon" type="image/png" th:href="@{/resources/images/favicon.ico}"/>
+	</head>
+	<body>
+		<div id="container" class="formDiv">
+			<h1>Активация документа</h1>
+			<h3 id="formErrors" style="color: red"></h3>
+		
+			<form method="POST" th:action="@{/activation/upload_file.do}" enctype="multipart/form-data" onsubmit="return checkForm();">
+				<div style="margin-bottom: 15px;">
+				<select id="divisionId" name="divisionId" required
+					oninvalid="this.setCustomValidity('Необходимо выбрать подразделение')"
+					oninput="this.setCustomValidity('')">
+					<option value="">Выберите подразделение</option>
+					<option th:each="division : ${divisions}" th:value="${division.key}"
+						th:text="${division.value}"></option>
+				</select>
+			</div>
+				
+				<div class = "fileHolderDiv">
+					<input type="file" id="file" name="file" style="display: none;" onchange="setFileName()" />
+					<label for="file" class="buttonDefault">Выбрать файл</label>
+					<p id="fileName"></p>
+					<input type="submit" value="Загрузить" class="buttonDefault"/>
+				</div>
+			</form>
+		</div>
+		<div class="formDiv">
+			<form method="get" th:action="@{/}">
+				<input type="submit" value="Вернуться на главную" class="buttonDefault" />
+			</form>
+		</div>
+	</body>
+</html>

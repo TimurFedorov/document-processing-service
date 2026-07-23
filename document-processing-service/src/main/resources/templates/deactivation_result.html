@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Результаты загрузки</title>
+		<link rel="stylesheet" th:href="@{/resources/css/main.css}"/>
+		<link rel="shortcut icon" type="image/png" th:href="@{/resources/images/favicon.ico}"/>
+	</head>
+	<body>
+		<div id="container" align="center" class="formDiv">
+			<h1 style="color: green" th:text="|Количество успешно отозванных доверенностей: ${correctRowsSize}|"></h1>
+			<div th:if="${badRowsSize > 0}">
+				<h1 style="color: red" th:text="|Количество ошибок отзыва доверенностей: ${badRowsSize}|"></h1>
+				<form method="get" th:action="@{/deactivation/result/downloadFile}">
+					<input type="submit" value="Скачать файл ошибок" class="buttonDefault" />
+				</form>
+			</div>
+			<form method="get" th:action="@{/}">
+				<input type="submit" value="Продолжить работу" class="buttonDefault" />
+			</form>
+		</div>
+		<div align="center" class="formDiv">
+			<form method="get" th:action="@{/session_management/end.do}">
+				<input type="submit" value="Завершить работу" class="buttonDefault" />
+			</form>
+		</div>
+	</body>
+</html>

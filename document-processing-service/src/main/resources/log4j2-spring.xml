@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+    <Properties>
+		<Property name="layoutFormat">%d{dd.MM.yyyy HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n%throwable</Property>
+		<Property name="basePath">${spring:logs.path}</Property>
+		<Property name="hostName">${env:HOSTNAME:-localhost}</Property>
+		<Property name="smtpHost">${env:SMTP_HOST:-localhost}</Property>
+		<Property name="smtpPort">${env:SMTP_PORT:-1025}</Property>
+		<Property name="mailFrom">${env:MAIL_FROM:-noreply@example.local}</Property>
+		<Property name="mailTo">${spring:logs.support_email}</Property>
+	</Properties>
+    <Appenders>
+		<Console name="Console" target="SYSTEM_OUT">
+      		<PatternLayout pattern="${layoutFormat}"/>
+	    	</Console>
+	    	<RollingFile name="AppFile" fileName="${basePath}/app.log" filePattern="${basePath}/archive/%d{yyyy}/%d{MM}/%d{yyyy-MM-dd}-%i-app.log" ignoreExceptions="false">
+			<PatternLayout pattern="${layoutFormat}" charset="UTF-8"/>
+		  	<Policies>
+	    		<TimeBasedTriggeringPolicy />
+	    		<SizeBasedTriggeringPolicy size="50 MB"/>
+		  	</Policies>
+		  	 <DefaultRolloverStrategy max="31" />
+		</RollingFile>
+		<SMTP name="MailSender"
+			  subject="Ошибка в работе document-processing-service на ${hostName}"
+			  to="${mailTo}"
+			  from="${mailFrom}"
+			  smtpHost="${smtpHost}"
+			  smtpPort="${smtpPort}"
+			  bufferSize="1">
+			<PatternLayout pattern="${layoutFormat}" charset="UTF-8"/>
+			<Filters>
+					<RegexFilter regex="^.*(CglibAopProxy:Unable to proxy interface-implementing method){1}.*$" onMatch="DENY" onMismatch="NEUTRAL"/>
+		    </Filters>
+	    </SMTP>
+	</Appenders>
+
+	<SpringProfile name="dev">
+	    <Loggers>
+	        <Root level="info">
+				<AppenderRef ref="Console"/>
+			</Root>
+    		</Loggers>
+	</SpringProfile>
+
+	<SpringProfile name="test">
+		<Loggers>
+			<Root level="info">
+				<AppenderRef ref="Console"/>
+				<AppenderRef ref="AppFile" />
+			</Root>
+		</Loggers>
+	</SpringProfile>
+		
+	<SpringProfile name="preprod">
+	    <Loggers>
+	        <Root level="info">
+				<AppenderRef ref="AppFile"/>
+			</Root>
+    		</Loggers>
+	</SpringProfile>
+	
+	<SpringProfile name="prod">
+	    <Loggers>
+	        <Root level="info">
+				<AppenderRef ref="AppFile"/>
+				<AppenderRef ref="MailSender" level="ERROR"/>
+			</Root>
+    		</Loggers>
+	</SpringProfile>
+</Configuration>

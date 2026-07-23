@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Ошибка</title>
+		<link rel="stylesheet" th:href="@{/resources/css/main.css}"/>
+		<link rel="shortcut icon" type="image/png" th:href="@{/resources/images/favicon.ico}"/>
+	</head>
+	<body>
+		<div id="container" class="formDiv">
+			<h1 style="color: red;">Метод не поддерживается</h1>
+			<form method="get" th:action="@{/}">
+				<input type="submit" value="Продолжить работу" class="buttonDefault" />
+			</form>
+		</div>
+	</body>
+</html>

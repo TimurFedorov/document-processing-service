@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>Авторизация</title>
+		<link rel="shortcut icon" type="image/x-icon" th:href="@{/resources/images/favicon.ico}">
+		<link rel="stylesheet" type="text/css" th:href="@{/resources/css/main.css}">
+	</head>
+	<body>
+		<div class="formDiv">
+			<h1>Авторизация в программе загрузки документов</h1>
+
+				<div id="formErrors">
+					<h3 th:if="${param.error ne null}">Неверно указано имя пользователя или пароль</h3>
+				</div>
+
+			<form class="loginForm" th:action="@{/security/auth}" method="post">
+
+				<label for="log">Логин</label>
+				<input id="log" name="username" type="text" required>
+
+				<label for="pass">Пароль</label>
+				<input id="pass" name="password" type="password" required>
+
+				<button type="submit" class="buttonDefault">Войти</button>
+			</form>
+		</div>
+	</body>
+</html>
