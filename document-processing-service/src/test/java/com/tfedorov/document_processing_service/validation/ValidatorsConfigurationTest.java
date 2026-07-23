@@ -39,8 +39,6 @@ public class ValidatorsConfigurationTest {
         Assertions.assertInstanceOf(MassAlreadyExistsDocNumberValidator.class, activationValidators.get(6));
     }
 
-
-
     @Test
     void shouldLoadDeactivationValidatorsInCorrectOrder() {
         Assertions.assertEquals(2,deactivationValidators.size());

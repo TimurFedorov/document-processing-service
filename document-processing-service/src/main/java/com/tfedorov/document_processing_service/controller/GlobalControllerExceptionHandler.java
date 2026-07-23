@@ -12,7 +12,6 @@ import org.springframework.web.servlet.ModelAndView;
 import jakarta.servlet.http.HttpServletRequest;
 import com.tfedorov.document_processing_service.excel.parser.ExcelFileParserException;
 import com.tfedorov.document_processing_service.excel.writer.ExcelFileWriterException;
-import com.tfedorov.document_processing_service.web.exceptions.HttpSessionExpiredException;
 
 @ControllerAdvice
 public class GlobalControllerExceptionHandler {
@@ -39,12 +38,6 @@ public class GlobalControllerExceptionHandler {
 	@ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
 	public String handleMethodNotSupportedException(HttpServletRequest req, HttpRequestMethodNotSupportedException ex) {
 		return "errors/method_not_supported";
-	}
-
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	@ExceptionHandler(HttpSessionExpiredException.class)
-	public String handleHttpSessionExpiredException(HttpServletRequest req, HttpSessionExpiredException ex) {
-		return "errors/session_expired";
 	}
 
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
