@@ -41,6 +41,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
                                 "/resources/**",
+                                "/actuator/health",
+                                "/actuator/health/**",
                                 "/app_access_denied.html"
                         ).permitAll()
                         .anyRequest().authenticated())

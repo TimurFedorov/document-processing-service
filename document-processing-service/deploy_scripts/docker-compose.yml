@@ -1,0 +1,56 @@
+services:
+  document-processing-service:
+    env_file:
+      - ${DOCUMENT_PROCESSING_ENV_FILE:-/opt/general_app.env}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: document-processing-service:@project.version@
+    container_name: document-processing-service
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Moscow
+      JAVA_TOOL_OPTIONS: >
+        -XX:+UseContainerSupport
+        -Djava.awt.headless=true
+        -Dfile.encoding=UTF-8
+        -Duser.language=ru
+        -Duser.country=RU
+        -Duser.timezone=Europe/Moscow
+        -Xms512m
+        -Xmx1024m
+        -XX:MetaspaceSize=128m
+        -XX:MaxMetaspaceSize=256m
+        -XX:+UseShenandoahGC
+        -XX:MaxGCPauseMillis=200
+        -XX:InitiatingHeapOccupancyPercent=50
+        -XX:+AlwaysPreTouch
+        -XX:+HeapDumpOnOutOfMemoryError
+        -XX:+ExitOnOutOfMemoryError
+        -Dcom.sun.management.jmxremote
+        -Dcom.sun.management.jmxremote.ssl=false
+        -Dcom.sun.management.jmxremote.authenticate=false
+        -Dcom.sun.management.jmxremote.local.only=false
+        -Dcom.sun.management.jmxremote.host=0.0.0.0
+        -Dcom.sun.management.jmxremote.port=9451
+        -Dcom.sun.management.jmxremote.rmi.port=9451
+        -Djava.rmi.server.hostname=${JMX_HOST:-localhost}
+    volumes:
+      - ./logs:/opt/document-processing-service/logs:rw
+    ports:
+      - "8451:8451"
+      - "9451:9451"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1792M
+        reservations:
+          cpus: "0.5"
+          memory: 640M
+    healthcheck:
+      test: [ "CMD", "curl", "-k", "--fail", "https://localhost:8451/processing-service/actuator/health" ]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 40s

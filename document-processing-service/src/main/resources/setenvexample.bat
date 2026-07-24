@@ -16,5 +16,7 @@ setx LDAP_URL "ldap://localhost:8389"
 setx LDAP_BASE "dc=example,dc=com"
 setx LDAP_USER_DN_PATTERN "uid={0},ou=people"
 
+setx DOCUMENT_PROCESSING_ENV_FILE ".\document_processing_service.env"
+
 echo Close and reopen the command prompt before running the application.
 pause
